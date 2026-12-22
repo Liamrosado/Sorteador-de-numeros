@@ -1,0 +1,152 @@
+:root {
+  --lilas: #c58de7;
+  --cinza: #c7c9cc;
+  --gradiente: linear-gradient(100deg,#77c0af,#d1dc97,#e9a9b3,#d586e0,#91a1fa);
+}
+* { box-sizing: border-box; margin: 0 }
+body {
+  min-height: 100vh;
+  background: linear-gradient(#000e 23%,#0008), url(assets/imgShapes.png) 0 0/275px #020202;
+  color: white;
+  font: 500 16px/1.5 'Roboto Flex', sans-serif;
+  padding: 76px 5% 44px;
+}
+header {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  max-width: 1126px;
+  margin: auto;
+  font: 800 24px/38px Sora,sans-serif;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+main {
+  max-width: 1098px;
+  margin: 89px auto 0;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 38px 7%;
+  grid-template-areas: 'titulo painel' 'duvidas painel';
+}
+.intro { grid-area: titulo }
+.mono { font: 700 16px/24px 'Roboto Mono',monospace; text-transform: uppercase }
+.intro p { background: linear-gradient(90deg,#c7c9cc,#3d3d3d); background-clip: text; color: transparent }
+h1 { margin-top: 8px; font: 800 min(5.8vw,72px)/1.3 Sora,sans-serif; letter-spacing: -.055em; text-transform: uppercase }
+.painel { grid-area: painel; align-self: center; min-width: 0 }
+h2 { font-size: 20px; text-transform: uppercase; outline: none }
+p, .campos { color: var(--cinza) }
+.campos { display: flex; gap: 12px; margin: 40px 0 20px; font-weight: bold; text-transform: uppercase }
+.campos label { min-width: 0; text-align: center; transition: color .2s }
+.campos label:focus-within, .campos label:hover { color: var(--lilas) }
+input[type=number] {
+  display: block;
+  width: 86px;
+  max-width: 100%;
+  margin-top: 8px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #111012;
+  color: white;
+  font: 700 32px/52px Sora,sans-serif;
+  text-align: center;
+  padding: 0;
+  appearance: textfield;
+}
+input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none }
+input[type=number]:is(:hover,:focus) {
+  outline: none;
+  background: linear-gradient(#24222e,#24222e) padding-box, var(--gradiente) border-box;
+}
+.opcao { display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; width: fit-content }
+input[type=checkbox] { appearance: none; width: 30px; height: 20px; border-radius: 20px; background: #48464e; cursor: pointer }
+input:checked { background: linear-gradient(95deg,#d586e0,#91a1fa) }
+input[type=checkbox]::before { content: ''; display: block; margin: 3px; width: 14px; height: 14px; background: white; border-radius: 50%; transition: transform .2s }
+input:checked::before { transform: translateX(10px) }
+button {
+  width: 100%;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+  background: #24222e;
+  color: white;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font: bold 16px 'Roboto Flex',sans-serif;
+}
+button:is(:hover,:focus-visible) {
+  background: linear-gradient(#111012,#111012) padding-box, var(--gradiente) border-box;
+  background-size: 200%;
+  animation: borda 1s infinite alternate;
+}
+button:hover img { animation: seta .5s infinite alternate }
+#voltar:hover img { animation: giro 1s infinite }
+@keyframes seta { to { transform: translateX(6px) } }
+@keyframes giro { to { transform: rotate(360deg) } }
+@keyframes borda { to { background-position: right } }
+aside { grid-area: duvidas; max-width: 400px; font-size: 12px }
+article { padding-left: 28px; background: url(assets/imgFrame1.svg) left top/20px no-repeat }
+article + article { margin-top: 36px }
+h3 { color: var(--lilas); font-size: 14px; font-weight: 500 }
+
+#resultado { text-align: center }
+#rodada { margin-top: 4px }
+output { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 40px }
+.numero {
+  position: relative;
+  isolation: isolate;
+  min-width: 84px;
+  height: 100px;
+  font: 700 48px/100px 'Roboto Mono',monospace;
+  color: var(--lilas);
+  animation: revelar var(--tempo, 1.2s) linear var(--espera, 0s) both;
+}
+.numero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100px;
+  border-radius: 28px;
+  background: var(--lilas);
+  z-index: -1;
+  animation: quadrado var(--tempo, 1.2s) linear var(--espera, 0s) both;
+}
+@keyframes quadrado {
+  0% { opacity: 0; transform: scale(.12) }
+  8.33% { opacity: 1; transform: rotate(0) }
+  91.67% { opacity: 1; transform: rotate(180deg) }
+  100% { opacity: 0; transform: rotate(180deg) scale(.84) }
+}
+@keyframes revelar {
+  0%,33% { color: transparent }
+  42%,91.67% { color: #030203; font-size: 64px }
+  100% { color: var(--lilas) }
+}
+.numero.longo { width: 100px; animation-name: revelar-longo }
+@keyframes revelar-longo {
+  0%,33% { color: transparent }
+  42%,91.67% { color: #030203 }
+  100% { color: var(--lilas) }
+}
+@media (max-width: 900px) {
+  body { padding: 44px 9% }
+  header { justify-content: center }
+  main { max-width: 482px; margin-top: 46px; grid-template-columns: 100%; grid-template-areas: 'titulo' 'painel' 'duvidas'; gap: 42px }
+  h1 { font-size: clamp(28px,10.26vw,52px) }
+  form p { font-size: 14px }
+  aside { margin-top: 38px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important }
+  .numero::before { display: none }
+}
+
+/* No JS, defina --indice a partir de zero para revelar os números em sequência. */
+.numero { --espera: calc(var(--indice, 0) * 1.2s) }
+.numero:nth-child(2) { --indice: 1 }

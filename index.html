@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Numbers | Sorteador de números</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header><img src="assets/imgGroup1.svg" alt="">Numbers</header>
+  <main>
+    <section class="intro">
+      <p class="mono">Online - gratuito</p>
+      <h1>Sorteador<br>de números</h1>
+    </section>
+
+    <section class="painel" aria-label="Sorteio">
+      <form>
+        <h2>Quero sortear:</h2>
+        <p>Defina o intervalo e a quantidade de números, clique em "Sortear" e veja os resultados na tela. É rápido e fácil!</p>
+        <div class="campos">
+          <label>Números<input id="quantidade" type="number" required min="1" max="999" value="2"></label>
+          <label>De<input id="inicio" type="number" required min="0" max="999" value="1"></label>
+          <label>Até<input id="fim" type="number" required min="0" max="999" value="100"></label>
+        </div>
+        <label class="opcao"><input type="checkbox" checked id="unicos">Não repetir número</label>
+        <button>Sortear <img src="assets/imgFrame.svg" alt=""></button>
+      </form>
+      <div id="resultado" hidden>
+        <h2 tabindex="-1">Resultado do sorteio</h2>
+        <p class="mono" id="rodada"></p>
+        <output aria-label="Números sorteados"></output>
+        <button id="voltar">Sortear novamente <img src="assets/replay.svg" alt=""></button>
+      </div>
+    </section>
+
+    <aside aria-label="Dúvidas frequentes">
+      <article>
+        <h3>Como funciona o sorteador de números?</h3>
+        <p>O sorteador utiliza um algoritmo de geração aleatória para criar números dentro do intervalo especificado pelo usuário.</p>
+      </article>
+      <article>
+        <h3>Posso escolher o intervalo dos números?</h3>
+        <p>Sim, você pode definir os valores mínimo e máximo para o intervalo dos números sorteados.</p>
+      </article>
+    </aside>
+  </main>
+</body>
+</html>
