@@ -150,3 +150,45 @@ output { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; marg
 /* No JS, defina --indice a partir de zero para revelar os números em sequência. */
 .numero { --espera: calc(var(--indice, 0) * 1.2s) }
 .numero:nth-child(2) { --indice: 1 }
+
+/* Mensagens do sorteio. O texto é preenchido pelo script.js. */
+#erro {
+  --cor-mensagem: #ffabb9;
+  --fundo-mensagem: #27151d;
+}
+#sucesso {
+  --cor-mensagem: #8ee0c4;
+  --fundo-mensagem: #102420;
+}
+
+/* Sem texto, a região permanece disponível para leitores de tela. */
+.mensagem:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--cor-mensagem) 35%, transparent);
+  background: var(--fundo-mensagem);
+  color: var(--cor-mensagem);
+  font-size: 14px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  animation: mostrar-mensagem .2s ease-out;
+}
+.mensagem:not(:empty)::before {
+  flex: 0 0 20px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: bold 14px/20px sans-serif;
+  text-align: center;
+}
+#erro:not(:empty)::before { content: "!" }
+#sucesso:not(:empty)::before { content: "✓" }
+.mensagem:not(:empty) + button { margin-top: 20px }
+
+@keyframes mostrar-mensagem {
+  from { opacity: 0; transform: translateY(4px) }
+  to { opacity: 1; transform: translateY(0) }
+}

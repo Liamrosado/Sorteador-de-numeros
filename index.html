@@ -26,12 +26,14 @@
           <label>Até<input id="fim" type="number" required min="0" max="999" value="100"></label>
         </div>
         <label class="opcao"><input type="checkbox" checked id="unicos">Não repetir número</label>
+        <p id="erro" class="mensagem" role="alert" aria-atomic="true"></p>
         <button>Sortear <img src="assets/imgFrame.svg" alt=""></button>
       </form>
       <div id="resultado" hidden>
         <h2 tabindex="-1">Resultado do sorteio</h2>
         <p class="mono" id="rodada"></p>
         <output aria-label="Números sorteados"></output>
+        <p id="sucesso" class="mensagem" role="status" aria-live="polite" aria-atomic="true"></p>
         <button id="voltar">Sortear novamente <img src="assets/replay.svg" alt=""></button>
       </div>
     </section>
