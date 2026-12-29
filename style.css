@@ -148,8 +148,8 @@ output { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; mar
 }
 
 /* No JS, defina --indice a partir de zero para revelar os números em sequência. */
-.numero { --espera: calc(var(--indice, 0) * 1.2s) }
-.numero:nth-child(2) { --indice: 1 }
+.numero { --espera: calc(var(--indice, 0) * 1.5s) }
+
 
 /* Mensagens do sorteio. O texto é preenchido pelo script.js. */
 #erro {

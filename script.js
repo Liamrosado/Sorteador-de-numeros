@@ -6,7 +6,10 @@ const verificado = document.getElementById("unicos")
 // Seleciona as partes mais importantes da estrutura
 const resultado = document.getElementById("resultado")
 const output = document.querySelector(`[aria-label="Números sorteados"]`)
+const rodada = document.getElementById("rodada")
 
+// Variavel reutilizavel com incrementação
+let contador = 0
 
 
 form.onsubmit = (event) =>{
@@ -23,24 +26,27 @@ form.onsubmit = (event) =>{
         sortearNumeros(quantity, min, max, listaCompleta)
         form.setAttribute("hidden", "hidden")
         resultado.removeAttribute("hidden")
-        exibirResultado(listaCompleta)
+        contador++
+        exibirResultado(listaCompleta, contador)
+        
     }   
 }
 
-function exibirResultado(listaCompleta){
+function exibirResultado(listaCompleta, contador){
+    rodada.textContent = `${contador}º Resultado`
+
     listaCompleta.forEach((numero ,index) => {
         const span = document.createElement("span")
         span.textContent = numero
+        if(numero >= 100){
+            span.classList.add("longo")
+        }
         span.classList.add("numero")
         span.style.setProperty("--indice", index)
 
         output.append(span)
     });
-    
-
 }
-
-
 
 
 
@@ -49,7 +55,7 @@ function sortearNumeros(quantity, min, max, listaCompleta){
     while(listaCompleta.length < quantity){
         const numeroAleatorio = Math.floor(Math.random() * (max - min + 1) + min)
 
-        if(!verificado.checked || !listaCompleta.includes(numeroAleatorio )){
+        if(!verificado.checked || !listaCompleta.includes(numeroAleatorio)){
             listaCompleta.push(numeroAleatorio)
         }
     }
