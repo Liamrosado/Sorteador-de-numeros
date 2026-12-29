@@ -7,6 +7,7 @@ const verificado = document.getElementById("unicos")
 const resultado = document.getElementById("resultado")
 const output = document.querySelector(`[aria-label="Números sorteados"]`)
 const rodada = document.getElementById("rodada")
+const voltar = document.getElementById("voltar")
 
 // Variavel reutilizavel com incrementação
 let contador = 0
@@ -28,7 +29,6 @@ form.onsubmit = (event) =>{
         resultado.removeAttribute("hidden")
         contador++
         exibirResultado(listaCompleta, contador)
-        
     }   
 }
 
@@ -45,10 +45,15 @@ function exibirResultado(listaCompleta, contador){
         span.style.setProperty("--indice", index)
 
         output.append(span)
+
     });
 }
 
-
+voltar.onclick = () =>{ 
+    resultado.setAttribute("hidden", "hidden")
+    form.removeAttribute("hidden")
+    output.textContent = ""
+}
 
 
 function sortearNumeros(quantity, min, max, listaCompleta){  
