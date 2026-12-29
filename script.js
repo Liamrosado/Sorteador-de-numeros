@@ -1,29 +1,67 @@
-//Seleciona as listas principais do Formulário
+//Seleciona os principais eventos e inputs do Formulário
 const form = document.querySelector("form")
 const listCampos = document.querySelectorAll(".campos input")
+const verificado = document.getElementById("unicos")
 
-console.log(listCampos)
+// Seleciona as partes mais importantes da estrutura
+const resultado = document.getElementById("resultado")
+const output = document.querySelector(`[aria-label="Números sorteados"]`)
+
+
 
 form.onsubmit = (event) =>{
     event.preventDefault()
+    const quantity = Number(listCampos[0].value)
+    const min = Number(listCampos[1].value)
+    const max = Number(listCampos[2].value)
+    const listaCompleta = []
+    const erro = validacaoIntervalo(min, max, quantity, verificado)
+    
+    if(erro){
+        alert(erro)
+    }else{
+        sortearNumeros(quantity, min, max, listaCompleta)
+        form.setAttribute("hidden", "hidden")
+        resultado.removeAttribute("hidden")
+        exibirResultado(listaCompleta)
+    }   
+}
 
-    validacaoMinMax(event)
+function exibirResultado(listaCompleta){
+    listaCompleta.forEach((numero ,index) => {
+        const span = document.createElement("span")
+        span.textContent = numero
+        span.classList.add("numero")
+        span.style.setProperty("--indice", index)
+
+        output.append(span)
+    });
+    
+
 }
 
 
 
 
 
-function validacaoMinMax(event){
-    try {
-        if(listCampos[2].value > listCampos[1].value){
-            return event
+
+function sortearNumeros(quantity, min, max, listaCompleta){  
+    while(listaCompleta.length < quantity){
+        const numeroAleatorio = Math.floor(Math.random() * (max - min + 1) + min)
+
+        if(!verificado.checked || !listaCompleta.includes(numeroAleatorio )){
+            listaCompleta.push(numeroAleatorio)
         }
-        else{
-            alert("Não foi possivel sortear: Números iguais ou incompativeis")
-        }
-    }catch (error) {
-        console.log(error)
-        alert("Erro de validação...")
     }
 }
+
+function validacaoIntervalo(min, max, quantity, verificado){
+    if(min > max){
+        return "O número inicial é maior que o número final."
+    }
+    if(verificado.checked && quantity > max - min + 1){
+        return "Quantidade insuficiente de números disponíveis."
+    }
+    return null
+}
+

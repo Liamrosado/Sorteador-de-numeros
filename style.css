@@ -96,15 +96,15 @@ h3 { color: var(--lilas); font-size: 14px; font-weight: 500 }
 
 #resultado { text-align: center }
 #rodada { margin-top: 4px }
-output { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 40px }
+output { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; margin-top: 40px }
 .numero {
   position: relative;
   isolation: isolate;
-  min-width: 84px;
+  min-width: 100px;
   height: 100px;
   font: 700 48px/100px 'Roboto Mono',monospace;
   color: var(--lilas);
-  animation: revelar var(--tempo, 1.2s) linear var(--espera, 0s) both;
+  animation: revelar var(--tempo, 1.5s) linear var(--espera, 0s) both;
 }
 .numero::before {
   content: '';
@@ -115,7 +115,7 @@ output { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; marg
   border-radius: 28px;
   background: var(--lilas);
   z-index: -1;
-  animation: quadrado var(--tempo, 1.2s) linear var(--espera, 0s) both;
+  animation: quadrado var(--tempo, 1.5s) linear var(--espera, 1.5s) both;
 }
 @keyframes quadrado {
   0% { opacity: 0; transform: scale(.12) }
