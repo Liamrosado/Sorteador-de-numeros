@@ -1,78 +1,90 @@
 //Seleciona os principais eventos e inputs do Formulário
-const form = document.querySelector("form")
-const listCampos = document.querySelectorAll(".campos input")
-const verificado = document.getElementById("unicos")
+const formulario = document.querySelector("form")
+const inputQuantidade = document.getElementById("quantidade")
+const inputInicio = document.getElementById("inicio")
+const inputMaximo = document.getElementById("fim")
+const checkboxNaoRepetir = document.getElementById("unicos")
+const mensagemErro = document.getElementById("erro")
 
 // Seleciona as partes mais importantes da estrutura
 const resultado = document.getElementById("resultado")
-const output = document.querySelector(`[aria-label="Números sorteados"]`)
+const areaResultado = document.querySelector(`[aria-label="Números sorteados"]`)
 const rodada = document.getElementById("rodada")
 const voltar = document.getElementById("voltar")
 
-// Variavel reutilizavel com incrementação
+// Mantém o número da rodada entre sorteios
 let contador = 0
 
-
-form.onsubmit = (event) =>{
+formulario.onsubmit = (event) => {
     event.preventDefault()
-    const quantity = Number(listCampos[0].value)
-    const min = Number(listCampos[1].value)
-    const max = Number(listCampos[2].value)
-    const listaCompleta = []
-    const erro = validacaoIntervalo(min, max, quantity, verificado)
-    
-    if(erro){
-        alert(erro)
-    }else{
-        sortearNumeros(quantity, min, max, listaCompleta)
-        form.setAttribute("hidden", "hidden")
-        resultado.removeAttribute("hidden")
-        contador++
-        exibirResultado(listaCompleta, contador)
-    }   
-}
+    const quantidade = Number(inputQuantidade.value)
+    const minimo = Number(inputInicio.value)
+    const maximo = Number(inputMaximo.value)
+    const naoRepetir = checkboxNaoRepetir.checked
+    const erro = validacaoIntervalo(minimo, maximo, quantidade, naoRepetir)
 
-function exibirResultado(listaCompleta, contador){
-    rodada.textContent = `${contador}º Resultado`
-
-    listaCompleta.forEach((numero ,index) => {
-        const span = document.createElement("span")
-        span.textContent = numero
-        if(numero >= 100){
-            span.classList.add("longo")
-        }
-        span.classList.add("numero")
-        span.style.setProperty("--indice", index)
-
-        output.append(span)
-
-    });
-}
-
-voltar.onclick = () =>{ 
-    resultado.setAttribute("hidden", "hidden")
-    form.removeAttribute("hidden")
-    output.textContent = ""
-}
-
-
-function sortearNumeros(quantity, min, max, listaCompleta){  
-    while(listaCompleta.length < quantity){
-        const numeroAleatorio = Math.floor(Math.random() * (max - min + 1) + min)
-
-        if(!verificado.checked || !listaCompleta.includes(numeroAleatorio)){
-            listaCompleta.push(numeroAleatorio)
-        }
+    if (erro) {
+        mensagemErro.textContent = `Aconteceu um Erro: ${erro}`
+        return
     }
+
+    const listaCompleta = sortearNumeros(quantidade, minimo, maximo, naoRepetir)
+    formulario.hidden = true
+    resultado.hidden = false
+    contador++
+    exibirResultado(listaCompleta, contador)
 }
 
-function validacaoIntervalo(min, max, quantity, verificado){
-    if(min > max){
+formulario.oninput = () => {
+    mensagemErro.textContent = ""
+}
+
+
+voltar.onclick = () => {
+    resultado.hidden = true
+    formulario.hidden = false
+    areaResultado.textContent = ""
+}
+
+function validacaoIntervalo(minimo, maximo, quantidade, naoRepetir) {
+    if (minimo > maximo) {
         return "O número inicial é maior que o número final."
     }
-    if(verificado.checked && quantity > max - min + 1){
+    if (naoRepetir && quantidade > maximo - minimo + 1) {
         return "Quantidade insuficiente de números disponíveis."
     }
     return null
 }
 
+function sortearNumeros(quantidade, minimo, maximo, naoRepetir) {
+    const numerosSorteados = []
+
+    while (numerosSorteados.length < quantidade) {
+        const numeroAleatorio = Math.floor(Math.random() * (maximo - minimo + 1) + minimo)
+
+        if (!naoRepetir || !numerosSorteados.includes(numeroAleatorio)) {
+            numerosSorteados.push(numeroAleatorio)
+        }
+    }
+    return numerosSorteados
+}
+
+function exibirResultado(listaCompleta, contador) {
+    rodada.textContent = `${contador}º Resultado`
+    const intervaloAnimacao = Math.min(1.5, 5 / listaCompleta.length)
+    areaResultado.style.setProperty("--intervalo",`${intervaloAnimacao}s`)
+
+    
+    listaCompleta.forEach((numero, index) => {
+        const span = document.createElement("span")
+        span.textContent = numero
+        if (numero >= 100) {
+            span.classList.add("longo")
+        }
+        span.classList.add("numero")
+        span.style.setProperty("--indice", index)
+        
+        areaResultado.append(span)
+
+    });
+}
